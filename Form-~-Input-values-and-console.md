@@ -7,3 +7,5 @@
 `constant titleChangeHandler = (event) => {`
    `console.log(event.target.value)`
 `};`
+
+3. Then we save the value in useState and send that value on form submit
