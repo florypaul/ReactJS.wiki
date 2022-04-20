@@ -29,17 +29,17 @@ It is a lifecycle method that runs or executes when component is about to be rem
   `console.log('mount it!');`
 `}, []);`
 
-`**// componentDidUpdate**`
+`// componentDidUpdate`
 `useEffect({`
 	`your code here`
 `}) `
 
-`**// For componentDidUpdate**`
+`// For componentDidUpdate`
 `useEffect(() => {`
   `// Your code here`
 `}, [yourDependency]);`
 
-`**// For componentWillUnmount**`
+`// For componentWillUnmount`
 `useEffect(() => {`
   `// componentWillUnmount`
   `return () => {`
