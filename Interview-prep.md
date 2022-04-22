@@ -8,3 +8,5 @@ Life cycle methods and hooks - https://www.opcito.com/blogs/lifecycle-methods-an
 Questions - https://www.fullstack.cafe/blog/react-js-interview-questions
 
 https://www.toptal.com/react/interview-questions
+
+https://www.simplilearn.com/tutorials/reactjs-tutorial/reactjs-interview-questions
