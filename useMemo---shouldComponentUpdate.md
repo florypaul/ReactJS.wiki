@@ -1,3 +1,5 @@
+https://reactjs.org/docs/hooks-faq.html#how-do-i-implement-shouldcomponentupdate
+
 In a comment above Gabriele Petrioli links to the React.memo documentation that explains how to implement shouldComponentUpdate. I was googling combinations of shouldComponentUpdate + useEffect + "react hooks", and this came up as the result. So after solving my problem with the linked documentation I thought I would bring the information here as well.
 
 This is the old way of implementing shouldComponentUpdate:
