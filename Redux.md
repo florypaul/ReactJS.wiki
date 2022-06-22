@@ -26,11 +26,66 @@ React Content or Redux help us manage cross-component or App-wide state.
 
 ![image](https://user-images.githubusercontent.com/101526610/175172629-6abb613f-bfd6-45de-968c-47e97f67a6c6.png)
 
+### Practical 
+* npm install redux react-redux 
+* Creating redux store in react app
+  - create new folder store
+  - create index.js file
+  `  import {createStore} from 'redux'`
+   `const counterReducer = (state = { counter: 0 }, action) = > {`
+   `if(action.type === 'increment'){`
+     `return {`
+      `counter: state.counter + 1`
+    `}`
+   `}`
 
+`if(action.type === 'decrement'){`
+     `return {`
+      `counter: state.counter - 1`
+    `}`
+   `}`
+   `return state;`
+  `};`
+    `const store = createStore(counterReducer) // point the reducer function in the store`
 
+`export default store;`
 
+* Connecting App to the store
+ - Providing the store using Provider component 
+In main index.js 
 
+`import { Provider } from 'react-redux';`
+`import store from './store/index.js';`
 
+wrap APP with Provider component and pass our store to a store prop
+`<Provider store={store}>`
+  `<App/>`
+`</Provider>`
 
+* redux data in components
+  - we use **useSelector** to access data in functional components
+  - we use **connect** method in class based components
+in counter.js 
 
+`import { useSelector } from 'react-redux';`
 
+`const counter = useSelector(state=>state.counter)`
+
+`<div> Counter value {counter} </div>`
+
+* dispatching actions to change data in store
+  - In component we use useDispatch hook
+`import { useDispatch } from 'react-redux';`
+
+`const dispatch = useDispatch();`
+
+`const incrementHandler = () => {`
+  `dipatch { type: 'increment' }`
+`}`
+
+`const decrementHandler = () => {`
+  `dipatch { type: 'decrement' }`
+`}`
+
+`<button onClick={incrementHandler}> Increment </button>`
+`<button onClick={decrementHandler}> Decrement </button>`
