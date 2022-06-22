@@ -1,0 +1,36 @@
+**Redux** is a third party library - a state management system for cross-component or app-wide state usage. Manage state-data across multiple components and complete app. 
+
+When some data changes we use useState to react that some data has changes so update the UI for us. 
+
+### 3 main kinds of state
+1. local state - state which belongs to single component, input data, toggle button to show and hide info. useState() or useReducer() is used
+
+2. cross-component state- state that affects multiple components - button that opens/closes overlay - useState or useReducer using prop chains or prop drilling 
+
+3. App-wide state - State that affects the entire app
+eg. user authentication status - requires prop chains/ prop   drilling
+
+React Content or Redux help us manage cross-component or App-wide state. 
+
+### Why Redux?                                                 
+* React Context - has few potential disadvantages
+   * We may end up having a complex setup in case of large application, deeply nested JSX code or context provider component 
+   * Performance can be bad- it's not good for high frequency data changes 
+
+### Core Redux Concept
+1. One central data store for your entire application
+2. Components subscribe to the store using useSelector(). Components never change the data in the store, they only receive changed data
+3. Reducer function - is responsible for changing the store data
+4. Actions - components dispatch/triggers actions which the reducer should perform - 
+5. The reducer then makes the changes the data in the store then the subscribing components are notified and UI change happens
+
+![image](https://user-images.githubusercontent.com/101526610/175172629-6abb613f-bfd6-45de-968c-47e97f67a6c6.png)
+
+
+
+
+
+
+
+
+
