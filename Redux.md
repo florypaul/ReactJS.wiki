@@ -94,43 +94,43 @@ in counter.js
 
 * important connect from react-redux to access state from store 
 
-class CounterClass extends Component {
-  incrementCounterHandler() {
-     this.props.increment();
-  }
-  decrementCounterHandler(){
-    this.props.decrement();
-  }
-  toggleCounterHandler(){
 
-  }
-  render(){
-    return (
-      <main className={classes.counter}>
-        <h1>Redux Classbased Counter</h1>
-        
-          <div className={classes.value}>-- { this.props.counter } --</div>
+        `class CounterClass extends Component {`
+  `incrementCounterHandler() {`
+     `this.props.increment();`
+  `}`
+  `decrementCounterHandler(){`
+    `this.props.decrement();`
+  `}`
+  `toggleCounterHandler(){`
+
+  `}`
+  `render(){`
+    `return (`
+      `<main className={classes.counter}>`
+        `<h1>Redux Classbased Counter</h1>`
+          `<div className={classes.value}>-- { this.props.counter } --</div>`
        
-        <button onClick={this.incrementCounterHandler.bind(this)}>Increment Counter</button>
-        <button onClick={this.decrementCounterHandler.bind(this)}>Decrement Counter</button>
-        <button onClick={this.toggleCounterHandler.bind(this)}>Toggle Counter</button>
-      </main>
-    );
-  };
-  }
+        `<button onClick={this.incrementCounterHandler.bind(this)}>Increment Counter</button>`
+        `<button onClick={this.decrementCounterHandler.bind(this)}>Decrement Counter</button>`
+        `<button onClick={this.toggleCounterHandler.bind(this)}>Toggle Counter</button>`
+      `</main>`
+    `);`
+  `};`
+  `}`
  
-const mapStateToProps = state => {
-  return {
-    counter: state.counter
-  }
+`const mapStateToProps = state => {`
+  `return {`
+    `counter: state.counter`
+  `}`
 
-}
+`}`
 
-const mapDispatchToProps = dispatch => {
-  return {
-    increment : () => dispatch ({type: 'increment'}),
-    decrement : () => dispatch ({type: 'decrement'})
-  }
-}
+`const mapDispatchToProps = dispatch => {`
+  `return {`
+    `increment : () => dispatch ({type: 'increment'}),`
+    `decrement : () => dispatch ({type: 'decrement'})`
+  `}`
+`}`
 
-export default connect(mapStateToProps, mapDispatchToProps)(CounterClass);
+`export default connect(mapStateToProps, mapDispatchToProps)(CounterClass);`
