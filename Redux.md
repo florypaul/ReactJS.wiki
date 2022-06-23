@@ -134,3 +134,20 @@ in counter.js
 `}`
 
 `export default connect(mapStateToProps, mapDispatchToProps)(CounterClass);`
+
+
+### Attaching payloads to Actions
+* passing user input or removing element id to the action)
+* Here we want to increase counter by 5 (can be coming from use input)
+* action payload is just and extra property which we add to the objects while dispatching
+
+const increaseHandler = () => {
+ dispatch({ type: 'increase', amount: 5})
+}
+
+* in our store in the reducer function 
+if(action.type==='increase'){
+ return{
+  counter: state.counter + action.amount
+}
+}
