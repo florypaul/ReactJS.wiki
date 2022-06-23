@@ -94,46 +94,118 @@ in counter.js
 
 * important connect from react-redux to access state from store 
 
+        import classes from './Counter.module.css';
+        import React, { Component} from 'react';
+        import { connect } from 'react-redux';
 
-        `class CounterClass extends Component {`
-  `incrementCounterHandler() {`
-     `this.props.increment();`
-  `}`
-  `decrementCounterHandler(){`
-    `this.props.decrement();`
-  `}`
-  `toggleCounterHandler(){`
+        class CounterClass extends Component {
+            incrementCounterHandler() {
+                this.props.increment();
+            }
+            decrementCounterHandler(){
+                this.props.decrement();
+              }
+           toggleCounterHandler(){
 
-  `}`
-  `render(){`
-    `return (`
-      `<main className={classes.counter}>`
-        `<h1>Redux Classbased Counter</h1>`
-          `<div className={classes.value}>-- { this.props.counter } --</div>`
+            }
+         render(){
+         return (
+            <main className={classes.counter}>
+             <h1>Redux Classbased Counter</h1>
+        
+          <div className={classes.value}>-- { this.props.counter } --</div>
        
-        `<button onClick={this.incrementCounterHandler.bind(this)}>Increment Counter</button>`
-        `<button onClick={this.decrementCounterHandler.bind(this)}>Decrement Counter</button>`
-        `<button onClick={this.toggleCounterHandler.bind(this)}>Toggle Counter</button>`
-      `</main>`
-    `);`
-  `};`
-  `}`
+        <button onClick={this.incrementCounterHandler.bind(this)}>Increment Counter</button>
+        <button onClick={this.decrementCounterHandler.bind(this)}>Decrement Counter</button>
+        <button onClick={this.toggleCounterHandler.bind(this)}>Toggle Counter</button>
+      </main>
+          );
+        };
+      }
  
-`const mapStateToProps = state => {`
-  `return {`
-    `counter: state.counter`
-  `}`
+      const mapStateToProps = state => {
+          return {
+                counter: state.counter
+       }
 
-`}`
+       }
 
-`const mapDispatchToProps = dispatch => {`
-  `return {`
-    `increment : () => dispatch ({type: 'increment'}),`
-    `decrement : () => dispatch ({type: 'decrement'})`
-  `}`
-`}`
+       const mapDispatchToProps = dispatch => {
+          return {
+              increment : () => dispatch ({type: 'increment'}),
+              decrement : () => dispatch ({type: 'decrement'})
+          }
+       }
 
-`export default connect(mapStateToProps, mapDispatchToProps)(CounterClass);`
+       export default connect(mapStateToProps, mapDispatchToProps)(CounterClass);
+
+
+-----------------------------
+Code in store 
+
+      import { legacy_createStore as createStore} from 'redux';
+
+     const initialSate = { 
+             counter : 0,
+              showCounter : true
+        }
+
+     const reducerFunction = (state=initialSate, action) => {
+
+    switch(action.type){
+        case 'increment' : {
+          return {
+            counter : state.counter + 1,
+            showCounter : state.showCounter
+          }
+        }
+
+        case 'decrement' : {
+            return {
+                counter : state.counter - 1,
+                showCounter : state.showCounter
+            }
+        }
+
+        case 'toggle' : {
+            return {
+                counter: state.counter,
+                showCounter : !state.showCounter
+            }
+        }
+
+         default:
+            return state 
+    }    
+
+    /*
+    if(action.type === 'increment') {
+        return {
+            counter : state.counter + 1,
+            showCounter : state.showCounter
+        }
+    }
+    if(action.type === 'decrement') {
+        return {
+            counter : state.counter - 1,
+            showCounter : state.showCounter
+        }
+    }
+
+    if(action.type === 'toggle'){
+        return {
+            counter: state.counter,
+            showCounter : !state.showCounter
+        }
+    }
+    return state;
+    */
+    }
+
+       const store = createStore(reducerFunction);
+
+       export default store;
+
 
 
 ### Attaching payloads to Actions
@@ -141,13 +213,15 @@ in counter.js
 * Here we want to increase counter by 5 (can be coming from use input)
 * action payload is just and extra property which we add to the objects while dispatching
 
-const increaseHandler = () => {
- dispatch({ type: 'increase', amount: 5})
-}
+    const increaseHandler = () => {
+     dispatch({ type: 'increase', amount: 5})
+     }
 
 * in our store in the reducer function 
-if(action.type==='increase'){
- return{
-  counter: state.counter + action.amount
-}
-}
+      if(action.type==='increase'){
+        return{
+         counter: state.counter + action.amount
+        }
+      }
+
+### Challenges using 
