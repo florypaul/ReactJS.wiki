@@ -23,6 +23,7 @@ React Content or Redux help us manage cross-component or App-wide state.
 3. Reducer function - is responsible for changing the store data
 4. Actions - components dispatch/triggers actions which the reducer should perform - 
 5. The reducer then makes the changes the data in the store then the subscribing components are notified and UI change happens
+6. we dispatch type and identifier names type : 'identifier'
 
 ![image](https://user-images.githubusercontent.com/101526610/175172629-6abb613f-bfd6-45de-968c-47e97f67a6c6.png)
 
@@ -224,4 +225,23 @@ Code in store
         }
       }
 
-### Challenges using 
+### Challenges using Redux / Why we need to use Redux/toolkit
+Potential problems:
+
+   1. Avoid typo's while dispatching an action, the action type '' should be accurate 
+   2. We may have clashing identifier names, which can be avoided using JavaScript
+       instead of giving action.type idendifier name                                    
+       `if(action.type==='increase'){     `                                                
+     * we'll assign identifier to a const variable and import this variable in the component                                                                                      
+    In the store ->                                                                             
+       export const INCREMENT = 'increment';
+       ` if(action.type === INCREMENT) {  `                                                     
+     In the component  ->                                                                       
+        `import { INCREMENT } from '../store/index';`
+        `const incrementCounterHandler = () => {`
+               `dispatch({`
+                 `type: INCREMENT `
+          `})`
+        `};  `                                                                               
+    3. We can also splitting the reducer into smaller multiple reducers so that we don't get large super big single file                                                         
+     4. Best solution is to use Redux toolkit - which makes working with redux more convenient and easier
