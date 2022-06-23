@@ -26,7 +26,7 @@ React Content or Redux help us manage cross-component or App-wide state.
 
 ![image](https://user-images.githubusercontent.com/101526610/175172629-6abb613f-bfd6-45de-968c-47e97f67a6c6.png)
 
-### Practical 
+### Practical example in Functional components
 * npm install redux react-redux 
 * Creating redux store in react app
   - create new folder store
@@ -89,3 +89,48 @@ in counter.js
 
 `<button onClick={incrementHandler}> Increment </button>`
 `<button onClick={decrementHandler}> Decrement </button>`
+
+### Practical examples in Class based components
+
+* important connect from react-redux to access state from store 
+
+class CounterClass extends Component {
+  incrementCounterHandler() {
+     this.props.increment();
+  }
+  decrementCounterHandler(){
+    this.props.decrement();
+  }
+  toggleCounterHandler(){
+
+  }
+  render(){
+    return (
+      <main className={classes.counter}>
+        <h1>Redux Classbased Counter</h1>
+        
+          <div className={classes.value}>-- { this.props.counter } --</div>
+       
+        <button onClick={this.incrementCounterHandler.bind(this)}>Increment Counter</button>
+        <button onClick={this.decrementCounterHandler.bind(this)}>Decrement Counter</button>
+        <button onClick={this.toggleCounterHandler.bind(this)}>Toggle Counter</button>
+      </main>
+    );
+  };
+  }
+ 
+const mapStateToProps = state => {
+  return {
+    counter: state.counter
+  }
+
+}
+
+const mapDispatchToProps = dispatch => {
+  return {
+    increment : () => dispatch ({type: 'increment'}),
+    decrement : () => dispatch ({type: 'decrement'})
+  }
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(CounterClass);
