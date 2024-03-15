@@ -1,12 +1,12 @@
-In the blow example the output will be:
+> **In the blow example the output will be:**
 
-App
-A
-B
-C
-D
-and A - because of useEffect state update
-then it stops and won't render B or C because B is not prop child to A it's just a children of A and does not cause re-renders
+> **App**
+> **A**
+> **B**
+> **C**
+> **D**
+> **and A - because of useEffect state update**
+> **then it stops and won't render B or C because B is not prop child to A it's just a children of A and does not cause re-renders**
 
 
 import React, { useState, useEffect } from 'react'
