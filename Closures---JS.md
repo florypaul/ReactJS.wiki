@@ -1,9 +1,9 @@
 https://www.freecodecamp.org/news/javascript-closures/
 
-**Scope chain in Closures-**
-**1. first Own scope**
-**2. then Parent scope**
-**3. then finally Global scope**
+* **Scope chain in Closures-**
+* **1. first Own scope**
+* **2. then Parent scope**
+* **3. then finally Global scope**
 
 
 
